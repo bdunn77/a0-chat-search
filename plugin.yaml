@@ -1,0 +1,7 @@
+name: chat_search
+title: Chat Search
+description: Search all your chats by keyword or phrase. A magnifying-glass button opens a search panel that shows matching chats with highlighted snippets and a live preview.
+version: 1.0.0
+settings_sections: []
+per_project_config: false
+per_agent_config: false

@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Agent Zero plugin local state (do not commit to the community repo)
+.toggle-0
+.toggle-1
+config.json

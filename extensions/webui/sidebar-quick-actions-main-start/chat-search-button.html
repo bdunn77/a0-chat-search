@@ -1,0 +1,71 @@
+<html>
+<head></head>
+<body>
+  <!--
+    The search button lives in the always-visible #quick-actions toolbar, which
+    renders directly below the header action-icon row. We push it to the
+    rightmost grid column and size it like the header icons so it sits directly
+    below the dropdown (expand_more) toggle. Moving it INTO the header row was
+    abandoned because that row is hover-gated (opacity:0 / pointer-events:none
+    unless the header panel is open), which hid the button.
+  -->
+  <button
+    class="config-button chat-search-button"
+    id="chat-search-open"
+    @click="openModal('/plugins/chat_search/webui/chat-search-modal.html')"
+    title="Search chats"
+    aria-label="Search chats"
+  >
+    <span class="material-symbols-outlined" aria-hidden="true">search</span>
+  </button>
+
+  <style>
+    /* The core `.left-panel-top` reserves 6.5rem of top margin to clear the
+       floating header, which leaves a large empty band above this toolbar.
+       Pull the toolbar up so the search icon sits snug under the dropdown. */
+    #quick-actions {
+      margin-top: -1.25rem;
+    }
+
+    /* Sit in the rightmost toolbar column, directly below the dropdown icon,
+       and match the header action-icon look (transparent square, 22px glyph). */
+    #quick-actions .chat-search-button#chat-search-open {
+      grid-column: 5;
+      justify-self: end;
+      width: 2.2rem;
+      height: 2.2rem;
+      flex: 0 0 auto;
+      background-color: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    #quick-actions .chat-search-button#chat-search-open:hover {
+      background-color: var(--color-background-hover);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 18%, transparent);
+    }
+    .chat-search-button#chat-search-open .material-symbols-outlined {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    /* Jump highlight applied to chat messages AFTER the search modal closes.
+       Defined here (always-mounted) so the styles persist past the modal. */
+    .chat-search-flash {
+      animation: chat-search-flash-anim 2s ease-out;
+      border-radius: 8px;
+    }
+    @keyframes chat-search-flash-anim {
+      0% { background-color: color-mix(in srgb, var(--color-primary) 30%, transparent); }
+      100% { background-color: transparent; }
+    }
+
+    /* In-message matched-word highlight (temporary, auto-removed). */
+    mark.chat-search-inline-hl {
+      background: color-mix(in srgb, var(--color-primary) 38%, transparent);
+      color: inherit;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+  </style>
+</body>
+</html>
