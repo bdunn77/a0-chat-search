@@ -2,6 +2,10 @@
 
 Search across all of your Agent Zero chats by keyword or phrase.
 
+![Chat Search panel: matching chats on the left, highlighted snippets for the selected result on the right](docs/chat-search-screenshot.png)
+
+*Searching `youtube` across chats — results on the left, matched snippets highlighted on the right.*
+
 ## What it does
 
 - Adds a **magnifying-glass button** to the sidebar quick-actions toolbar.
